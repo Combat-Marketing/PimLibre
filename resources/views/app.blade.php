@@ -43,12 +43,7 @@
         @php
             $componentPath = "resources/js/pages/{$page['component']}.tsx";
             if (str_starts_with($page['component'], 'Admin/')) {
-                // Check if it's an Auth page
-                if (str_starts_with($page['component'], 'Admin/Auth/')) {
-                     $componentPath = "bundles/Admin/resources/js/Pages/Auth/" . substr($page['component'], 11) . ".tsx";
-                } else {
-                     $componentPath = "bundles/Admin/resources/js/Pages/" . substr($page['component'], 6) . ".tsx";
-                }
+                $componentPath = "bundles/Admin/resources/js/Pages/" . $page['component'] . ".tsx";
             }
         @endphp
         @vite(['resources/js/app.tsx', $componentPath])

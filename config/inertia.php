@@ -39,6 +39,7 @@ return [
 
         'page_paths' => [
             resource_path('js/pages'),
+            base_path('bundles/Admin/resources/js/Pages'),
         ],
 
         'page_extensions' => [

@@ -19,12 +19,7 @@ createInertiaApp({
         let path = `./pages/${name}.tsx`;
 
         if (name.startsWith('Admin/')) {
-            // Check if it's an Auth page
-            if (name.startsWith('Admin/Auth/')) {
-                path = `../../bundles/Admin/resources/js/Pages/Auth/${name.substring(11)}.tsx`;
-            } else {
-                path = `../../bundles/Admin/resources/js/Pages/${name.substring(6)}.tsx`;
-            }
+            path = `../../bundles/Admin/resources/js/Pages/${name}.tsx`;
         }
 
         return resolvePageComponent(path, pages);
