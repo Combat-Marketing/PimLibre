@@ -1,5 +1,5 @@
 import PasswordController from '@/actions/App/Http/Controllers/Settings/PasswordController';
-import InputError from '@/components/input-error';
+import InputError from '@admin/Components/input-error';
 import AppLayout from '@/layouts/app-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 import { type BreadcrumbItem } from '@/types';
@@ -7,10 +7,10 @@ import { Transition } from '@headlessui/react';
 import { Form, Head } from '@inertiajs/react';
 import { useRef } from 'react';
 
-import HeadingSmall from '@/components/heading-small';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import HeadingSmall from '@admin/Components/heading-small';
+import { Button } from '@admin/Components/ui/button';
+import { Input } from '@admin/Components/ui/input';
+import { Label } from '@admin/Components/ui/label';
 import { edit } from '@/routes/settings/password';
 
 const breadcrumbs: BreadcrumbItem[] = [

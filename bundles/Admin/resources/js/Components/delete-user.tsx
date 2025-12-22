@@ -1,7 +1,7 @@
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
-import HeadingSmall from '@/components/heading-small';
-import InputError from '@/components/input-error';
-import { Button } from '@/components/ui/button';
+import HeadingSmall from '@admin/Components/heading-small';
+import InputError from '@admin/Components/input-error';
+import { Button } from '@admin/Components/ui/button';
 import {
     Dialog,
     DialogClose,
@@ -10,9 +10,9 @@ import {
     DialogFooter,
     DialogTitle,
     DialogTrigger,
-} from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+} from '@admin/Components/ui/dialog';
+import { Input } from '@admin/Components/ui/input';
+import { Label } from '@admin/Components/ui/label';
 import { Form } from '@inertiajs/react';
 import { useRef } from 'react';
 

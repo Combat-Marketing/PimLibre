@@ -1,5 +1,5 @@
 import AdminLayout from '../../Layouts/AdminLayout';
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
+import { PlaceholderPattern } from '@admin/Components/ui/placeholder-pattern';
 import { Head } from '@inertiajs/react';
 
 const breadcrumbs = [

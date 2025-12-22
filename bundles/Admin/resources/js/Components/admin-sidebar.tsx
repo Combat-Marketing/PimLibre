@@ -1,4 +1,4 @@
-import { NavMain } from '@/components/nav-main';
+import { NavMain } from '@admin/Components/nav-main';
 import {
     Sidebar,
     SidebarContent,
@@ -7,7 +7,7 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-} from '@/components/ui/sidebar';
+} from '@admin/Components/ui/sidebar';
 import { logout } from '@/routes';
 import { dashboard } from '@/routes/admin';
 import { edit } from '@/routes/profile';
@@ -58,7 +58,7 @@ import {
     User,
     LogOut,
 } from 'lucide-react';
-import AppLogoIcon from '../../../../../resources/js/components/app-logo-icon';
+import PimlibreLogoIcon from './pimlibre-logo-icon';
 
 const mainNavItems: NavItem[] = [
     {
@@ -151,20 +151,6 @@ export function AdminSidebar() {
                 } as React.CSSProperties
             }
         >
-            <SidebarHeader className="h-[70px] flex-col items-center justify-center p-0">
-                <SidebarMenu className="gap-0">
-                    <SidebarMenuItem className="flex justify-center">
-                        <SidebarMenuButton size="lg" asChild className="size-[50px]! p-0! hover:bg-transparent!">
-                            <Link href={dashboard()} prefetch className="flex items-center justify-center">
-                                <div className="flex aspect-square size-[50px] items-center justify-center">
-                                    <AppLogoIcon className="size-[35px] fill-current text-white" />
-                                </div>
-                            </Link>
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
-                </SidebarMenu>
-            </SidebarHeader>
-
             <SidebarContent className="py-2 [&_[data-sidebar=menu-button]]:mx-auto [&_[data-sidebar=menu-button]]:size-[50px]! [&_[data-sidebar=menu-button]_svg]:size-[30px]! [&_[data-sidebar=menu-button]_span]:hidden [&_[data-sidebar=menu-button]_svg]:shrink-0 [&_[data-sidebar=menu-button]_svg]:m-0 [&_[data-sidebar=menu-item]]:px-0 [&_[data-sidebar=menu-button]]:text-white! [&_[data-sidebar=menu-button][data-active=true]]:bg-white! [&_[data-sidebar=menu-button][data-active=true]]:text-black! [&_[data-sidebar=menu-button]]:rounded-md! overflow-visible">
                 <NavMain items={mainNavItems} forceIconMode />
             </SidebarContent>
@@ -196,7 +182,7 @@ export function AdminSidebar() {
                     <SidebarMenuItem>
                         <div className="flex items-center justify-center">
                             <div className="flex aspect-square size-[50px] items-center justify-center rounded-md bg-[#7b46d1]">
-                                <AppLogoIcon className="size-[35px] fill-current text-white" />
+                                <PimlibreLogoIcon className="size-[35px] fill-current text-white" />
                             </div>
                         </div>
                     </SidebarMenuItem>
