@@ -9,13 +9,13 @@ export default defineConfig({
     plugins: [
         laravel({
             input: [
-                'resources/css/app.css',
+                'bundles/Admin/resources/css/admin.css',
                 'resources/js/app.tsx',
                 'bundles/Admin/resources/js/Pages/Admin/Dashboard.tsx',
                 'bundles/Admin/resources/js/Pages/Admin/Auth/Login.tsx',
             ],
             ssr: 'resources/js/ssr.tsx',
-            refresh: ['resources/css/app.css', 'resources/js/**', 'bundles/**/resources/js/**'],
+            refresh: ['bundles/Admin/resources/css/admin.css', 'resources/js/**', 'bundles/**/resources/js/**'],
         }),
         react({
             babel: {
