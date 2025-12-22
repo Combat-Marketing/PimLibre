@@ -138,6 +138,7 @@ function SidebarProvider({
           }
           className={cn(
             "group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex min-h-svh w-full",
+            "bg-admin-bg text-admin-text",
             className
           )}
           {...props}
@@ -155,11 +156,13 @@ function Sidebar({
   collapsible = "offcanvas",
   className,
   children,
+  isAdmin = true,
   ...props
 }: React.ComponentProps<"div"> & {
   side?: "left" | "right"
   variant?: "sidebar" | "floating" | "inset"
   collapsible?: "offcanvas" | "icon" | "none"
+  isAdmin?: boolean
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
 
@@ -168,7 +171,8 @@ function Sidebar({
       <div
         data-slot="sidebar"
         className={cn(
-          "bg-sidebar text-sidebar-foreground flex h-full w-(--sidebar-width) flex-col",
+          isAdmin ? "bg-admin-sidebar-bg text-admin-sidebar-foreground [--sidebar-accent:var(--admin-sidebar-accent)] [--sidebar-accent-foreground:var(--admin-sidebar-accent-foreground)]" : "bg-sidebar text-sidebar-foreground",
+          "flex h-full w-(--sidebar-width) flex-col",
           className
         )}
         {...props}
@@ -189,7 +193,10 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
-          className="bg-sidebar text-sidebar-foreground w-(--sidebar-width) p-0 [&>button]:hidden"
+          className={cn(
+          isAdmin ? "bg-admin-sidebar-bg text-admin-sidebar-foreground [--sidebar-accent:var(--admin-sidebar-accent)] [--sidebar-accent-foreground:var(--admin-sidebar-accent-foreground)]" : "bg-sidebar text-sidebar-foreground",
+            "w-(--sidebar-width) p-0 [&>button]:hidden"
+          )}
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
@@ -205,7 +212,10 @@ function Sidebar({
 
   return (
     <div
-      className="group peer text-sidebar-foreground hidden md:block"
+      className={cn(
+        "group peer hidden md:block",
+        isAdmin ? "text-admin-sidebar-foreground [--sidebar-accent:var(--admin-sidebar-accent)] [--sidebar-accent-foreground:var(--admin-sidebar-accent-foreground)]" : "text-sidebar-foreground"
+      )}
       data-state={state}
       data-collapsible={state === "collapsed" ? collapsible : ""}
       data-variant={variant}
@@ -239,7 +249,10 @@ function Sidebar({
       >
         <div
           data-sidebar="sidebar"
-          className="bg-sidebar group-data-[variant=floating]:border-sidebar-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm"
+          className={cn(
+            isAdmin ? "bg-admin-sidebar-bg" : "bg-sidebar",
+            "group-data-[variant=floating]:border-sidebar-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm"
+          )}
         >
           {children}
         </div>

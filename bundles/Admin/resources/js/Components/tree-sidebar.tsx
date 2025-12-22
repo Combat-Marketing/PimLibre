@@ -1,6 +1,18 @@
-import * as React from 'react';
-import { FileText, ImageIcon, Box, Plus, Folder, ArrowRight, LucideIcon, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import {
+    Collapsible,
+    CollapsibleContent,
+} from '@admin/Components/ui/collapsible';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuSeparator,
+    DropdownMenuSub,
+    DropdownMenuSubContent,
+    DropdownMenuSubTrigger,
+    DropdownMenuTrigger,
+} from '@admin/Components/ui/dropdown-menu';
 import {
     Sidebar,
     SidebarContent,
@@ -8,20 +20,19 @@ import {
     SidebarGroupContent,
     SidebarGroupLabel,
     SidebarMenu,
-    SidebarMenuButton,
     SidebarMenuItem,
 } from '@admin/Components/ui/sidebar';
-import { Collapsible, CollapsibleContent } from '@admin/Components/ui/collapsible';
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
-    DropdownMenuSub,
-    DropdownMenuSubTrigger,
-    DropdownMenuSubContent,
-} from '@admin/Components/ui/dropdown-menu';
+    ArrowRight,
+    Box,
+    ChevronRight,
+    FileText,
+    Folder,
+    ImageIcon,
+    LucideIcon,
+    Plus,
+} from 'lucide-react';
+import * as React from 'react';
 
 export interface TreeItem {
     id: string;
@@ -32,73 +43,111 @@ export interface TreeItem {
 
 const documentData: TreeItem[] = [
     {
-        id: '1',
+        id: 'd1',
         title: 'Home',
         type: 'page',
         children: [
-            { id: '2', title: 'About Us', type: 'page' },
-            { id: '3', title: 'Contact', type: 'page' },
+            { id: 'd2', title: 'About Us', type: 'page' },
+            { id: 'd3', title: 'Contact', type: 'page' },
         ],
     },
 ];
 
 const assetData: TreeItem[] = [
     {
-        id: '1',
+        id: 'a1',
         title: '/',
         type: 'folder',
-        children: [
-            { id: 'a2', title: 'logo.png', type: 'asset' },
-        ],
+        children: [{ id: 'a2', title: 'logo.png', type: 'asset' }],
     },
 ];
 
 const objectData: TreeItem[] = [
     {
-        id: '1',
+        id: 'o1',
         title: '/',
         type: 'folder',
-        children: [
-            { id: 'o2', title: 'iPhone 15', type: 'object' },
-        ],
+        children: [{ id: 'o2', title: 'iPhone 15', type: 'object' }],
     },
 ];
 
-function TreeSection({ title, icon: Icon, data, onItemClick, isOpen, onOpenChange }: { title: string, icon: LucideIcon, data: TreeItem[], onItemClick: (item: TreeItem) => void, isOpen: boolean, onOpenChange: (open: boolean) => void }) {
+function TreeSection({
+    title,
+    icon: Icon,
+    data,
+    onItemClick,
+    isOpen,
+    onOpenChange,
+}: {
+    title: string;
+    icon: LucideIcon;
+    data: TreeItem[];
+    onItemClick: (item: TreeItem) => void;
+    isOpen: boolean;
+    onOpenChange: (open: boolean) => void;
+}) {
     return (
-        <div className={cn(
-            "flex flex-col min-h-0 transition-[flex] duration-300 ease-in-out",
-            isOpen ? "flex-1" : "flex-none"
-        )}>
-            <SidebarGroup className="p-0 flex flex-col min-h-0 h-full">
+        <div
+            className={cn(
+                'flex min-h-0 flex-col transition-[flex] duration-300 ease-in-out',
+                isOpen ? 'flex-1' : 'flex-none',
+            )}
+        >
+            <SidebarGroup className="flex h-full min-h-0 flex-col p-0">
                 <SidebarGroupLabel asChild className="p-0">
-                    <SidebarMenuButton
+                    <button
                         onClick={() => onOpenChange(!isOpen)}
-                        className="flex items-center justify-between w-full px-4 py-6 bg-[#2d2d2d] hover:bg-[#3d3d3d] text-white rounded-none border-b border-[#3d3d3d] shrink-0"
+                        className="flex w-full shrink-0 items-center justify-between rounded-none border-b border-gray-200 bg-gray-50 px-4 py-6 text-black hover:bg-gray-100"
                     >
                         <div className="flex items-center gap-2">
-                            <Icon className="size-5" />
-                            <span className="font-bold text-lg">{title}</span>
+                            <Icon className="size-5 text-gray-600" />
+                            <span className="text-lg font-bold">{title}</span>
                         </div>
-                        <ArrowRight className={cn("size-4 transition-transform", isOpen ? "rotate-90" : "")} />
-                    </SidebarMenuButton>
+                        <ArrowRight
+                            className={cn(
+                                'size-4 transition-transform',
+                                isOpen ? 'rotate-90' : '',
+                            )}
+                        />
+                    </button>
                 </SidebarGroupLabel>
-                <div className={cn("bg-[#f0f0f0] text-black flex flex-col min-h-0", isOpen ? "flex-1" : "h-0 overflow-hidden")}>
-                    <SidebarGroupContent className="p-2 min-h-0">
+                <div
+                    className={cn(
+                        'flex min-h-0 flex-col bg-white text-black',
+                        isOpen ? 'flex-1' : 'h-0 overflow-hidden',
+                    )}
+                >
+                    <SidebarGroupContent className="min-h-0 p-2">
                         <SidebarMenu>
                             {data.map((item) => (
-                                <TreeItemNode key={item.id} item={item} onItemClick={onItemClick} isRoot={true} sectionOpen={isOpen} />
+                                <TreeItemNode
+                                    key={item.id}
+                                    item={item}
+                                    onItemClick={onItemClick}
+                                    isRoot={true}
+                                    sectionOpen={isOpen}
+                                />
                             ))}
                         </SidebarMenu>
                     </SidebarGroupContent>
-                    {isOpen && <div className="flex-1 min-h-0 overflow-auto" />}
+                    {isOpen && <div className="min-h-0 flex-1 overflow-auto" />}
                 </div>
             </SidebarGroup>
         </div>
     );
 }
 
-function TreeItemNode({ item, onItemClick, isRoot = false, sectionOpen = true }: { item: TreeItem, onItemClick: (item: TreeItem) => void, isRoot?: boolean, sectionOpen?: boolean }) {
+function TreeItemNode({
+    item,
+    onItemClick,
+    isRoot = false,
+    sectionOpen = true,
+}: {
+    item: TreeItem;
+    onItemClick: (item: TreeItem) => void;
+    isRoot?: boolean;
+    sectionOpen?: boolean;
+}) {
     const [isOpen, setIsOpen] = React.useState(isRoot);
 
     const hasChildren = item.children && item.children.length > 0;
@@ -109,7 +158,10 @@ function TreeItemNode({ item, onItemClick, isRoot = false, sectionOpen = true }:
             e.preventDefault();
             return;
         }
-        e.dataTransfer.setData('application/pimlibre-item', JSON.stringify(item));
+        e.dataTransfer.setData(
+            'application/pimlibre-item',
+            JSON.stringify(item),
+        );
     };
 
     const handleDragOver = (e: React.DragEvent) => {
@@ -142,16 +194,18 @@ function TreeItemNode({ item, onItemClick, isRoot = false, sectionOpen = true }:
 
     return (
         <SidebarMenuItem>
-            <div className="flex items-center group/item">
+            <div className="group/item flex items-center">
                 {hasChildren ? (
                     <button
                         onClick={(e) => {
                             e.stopPropagation();
                             setIsOpen(!isOpen);
                         }}
-                        className="p-1 hover:bg-gray-200 rounded"
+                        className="rounded p-1 hover:bg-gray-100"
                     >
-                        <ChevronRight className={`size-3 text-gray-500 transition-transform ${isOpen ? 'rotate-90' : ''}`} />
+                        <ChevronRight
+                            className={`size-3 text-black/50 transition-transform ${isOpen ? 'rotate-90' : ''}`}
+                        />
                     </button>
                 ) : (
                     <div className="w-5" />
@@ -164,11 +218,17 @@ function TreeItemNode({ item, onItemClick, isRoot = false, sectionOpen = true }:
                         onDragOver={handleDragOver}
                         onDragLeave={handleDragLeave}
                         onDrop={handleDrop}
-                        onClick={() => onItemClick(item)}
-                        className={`flex items-center gap-1 py-1 px-1 flex-1 rounded text-sm ${isRoot ? 'cursor-default' : 'cursor-pointer hover:bg-blue-100'}`}
+                        onClick={() => {
+                            onItemClick(item);
+                        }}
+                        className={`flex flex-1 cursor-pointer items-center gap-1 rounded px-1 py-1 text-sm hover:bg-gray-100`}
                     >
-                         {item.type === 'folder' ? (
-                            <Folder className="size-4 text-yellow-500 fill-yellow-500" />
+                        {item.type === 'folder' ? (
+                            <Folder className="size-4 fill-yellow-500 text-yellow-500" />
+                        ) : item.type === 'asset' ? (
+                            <ImageIcon className="size-4 text-green-500" />
+                        ) : item.type === 'object' ? (
+                            <Box className="size-4 text-orange-500" />
                         ) : (
                             <FileText className="size-4 text-blue-500" />
                         )}
@@ -179,10 +239,17 @@ function TreeItemNode({ item, onItemClick, isRoot = false, sectionOpen = true }:
 
             {hasChildren && (
                 <Collapsible open={isExpanded}>
-                    <CollapsibleContent className="ml-4 border-l border-gray-300 pl-2">
-                        {item.children?.map((child) => (
-                            <TreeItemNode key={child.id} item={child} onItemClick={onItemClick} sectionOpen={sectionOpen} />
-                        ))}
+                    <CollapsibleContent className="ml-4 border-l border-gray-200 pl-2">
+                        <SidebarMenu>
+                            {item.children?.map((child) => (
+                                <TreeItemNode
+                                    key={child.id}
+                                    item={child}
+                                    onItemClick={onItemClick}
+                                    sectionOpen={sectionOpen}
+                                />
+                            ))}
+                        </SidebarMenu>
                     </CollapsibleContent>
                 </Collapsible>
             )}
@@ -190,7 +257,7 @@ function TreeItemNode({ item, onItemClick, isRoot = false, sectionOpen = true }:
     );
 }
 
-function ContextMenuWrapper({ children }: { children: React.ReactElement }) {
+function ContextMenuWrapper({ children }: { children: React.ReactElement<React.HTMLAttributes<HTMLElement>> }) {
     const [open, setOpen] = React.useState(false);
     const [position, setPosition] = React.useState({ x: 0, y: 0 });
 
@@ -206,7 +273,7 @@ function ContextMenuWrapper({ children }: { children: React.ReactElement }) {
                 onContextMenu: (e: React.MouseEvent) => {
                     onContextMenu(e);
                 },
-            })}
+            } as React.HTMLAttributes<HTMLElement>)}
 
             <DropdownMenu open={open} onOpenChange={setOpen}>
                 <div
@@ -283,7 +350,9 @@ interface TreeSidebarProps {
 }
 
 export function TreeSidebar({ onItemClick }: TreeSidebarProps) {
-    const [openSection, setOpenSection] = React.useState<string | null>('Documents');
+    const [openSection, setOpenSection] = React.useState<string | null>(
+        'Documents',
+    );
 
     const handleOpenChange = (title: string) => (open: boolean) => {
         setOpenSection(open ? title : null);
@@ -292,16 +361,14 @@ export function TreeSidebar({ onItemClick }: TreeSidebarProps) {
     return (
         <Sidebar
             collapsible="none"
-            className="h-svh border-r border-[#ccc] bg-[#f0f0f0]"
+            className="h-svh border-r border-gray-200 bg-white text-black"
             style={
                 {
                     '--sidebar-width': '300px',
-                    '--sidebar-background': '#f0f0f0',
-                    '--sidebar-foreground': '#000000',
                 } as React.CSSProperties
             }
         >
-            <SidebarContent className="p-0 gap-0 flex flex-col h-full overflow-hidden">
+            <SidebarContent className="flex h-full flex-col gap-0 overflow-hidden border-r border-gray-200 bg-white p-0">
                 <TreeSection
                     title="Documents"
                     icon={FileText}

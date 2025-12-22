@@ -1,3 +1,5 @@
+import { resolveUrl } from '@/lib/utils';
+import { type NavItem } from '@/types';
 import {
     Collapsible,
     CollapsibleContent,
@@ -7,10 +9,10 @@ import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
-    DropdownMenuTrigger,
     DropdownMenuSub,
-    DropdownMenuSubTrigger,
     DropdownMenuSubContent,
+    DropdownMenuSubTrigger,
+    DropdownMenuTrigger,
 } from '@admin/Components/ui/dropdown-menu';
 import {
     SidebarGroup,
@@ -22,29 +24,53 @@ import {
     SidebarMenuSubItem,
     useSidebar,
 } from '@admin/Components/ui/sidebar';
-import { resolveUrl } from '@/lib/utils';
-import { type NavItem } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { ChevronRight } from 'lucide-react';
 
-export function NavMain({ items = [], forceIconMode = false }: { items: NavItem[]; forceIconMode?: boolean }) {
+export function NavMain({
+    items = [],
+    forceIconMode = false,
+    onNavClick,
+    onCloseAllTabs,
+}: {
+    items: NavItem[];
+    forceIconMode?: boolean;
+    onNavClick?: (title: string) => void;
+    onCloseAllTabs?: () => void;
+}) {
     const page = usePage();
     const { state } = useSidebar();
     const isIconMode = forceIconMode || state === 'collapsed';
+
+    const handleItemClick = (e: React.MouseEvent, item: NavItem) => {
+        if (item.title === 'Close all tabs') {
+            e.preventDefault();
+            onCloseAllTabs?.();
+            return;
+        }
+        if (onNavClick && item.title !== 'Search') {
+            e.preventDefault();
+            onNavClick(item.title);
+        }
+    };
 
     const renderDropdownItems = (navItems: NavItem[]) => {
         return navItems.map((subItem) => {
             if (subItem.items && subItem.items.length > 0) {
                 return (
                     <DropdownMenuSub key={subItem.title}>
-                        <DropdownMenuSubTrigger className="cursor-pointer rounded-none border-b border-white/5 px-4 py-3 hover:bg-white/10 focus:bg-white/10 focus:text-white relative z-10 data-[state=open]:bg-white/10">
+                        <DropdownMenuSubTrigger className="relative z-10 cursor-pointer rounded-none border-b border-admin-border/50 px-4 py-3 hover:bg-admin-bg-hover focus:bg-admin-bg-hover focus:text-admin-text data-[state=open]:bg-admin-bg-hover">
                             <div className="flex w-full items-center gap-3">
-                                {subItem.icon ? <subItem.icon className="size-4 text-white" /> : <div className="size-4" />}
-                                <span className="flex-1 text-[11px] font-medium uppercase tracking-wider text-white">{subItem.title}</span>
-                                <ChevronRight className="size-4 text-white opacity-50" />
+                                {subItem.icon ? (
+                                    <subItem.icon className="size-4 text-admin-text" />
+                                ) : (
+                                    <div className="size-4" />
+                                )}
+                                <span className="flex-1 text-[11px] font-medium tracking-wider text-admin-text uppercase">
+                                    {subItem.title}
+                                </span>
                             </div>
                         </DropdownMenuSubTrigger>
-                        <DropdownMenuSubContent className="min-w-56 border-none bg-[#1d1d1d] p-0 text-white shadow-lg z-[101]">
+                        <DropdownMenuSubContent className="z-[101] min-w-56 border-none bg-admin-bg p-0 text-admin-text shadow-lg">
                             {renderDropdownItems(subItem.items)}
                         </DropdownMenuSubContent>
                     </DropdownMenuSub>
@@ -52,10 +78,24 @@ export function NavMain({ items = [], forceIconMode = false }: { items: NavItem[
             }
 
             return (
-                <DropdownMenuItem key={subItem.title} asChild className="cursor-pointer rounded-none border-b border-white/5 px-4 py-3 last:border-0 hover:bg-white/10 focus:bg-white/10 focus:text-white relative z-10">
-                    <Link href={subItem.href} className="flex items-center gap-3">
-                        {subItem.icon ? <subItem.icon className="size-4 text-white" /> : <div className="size-4" />}
-                        <span className="flex-1 text-[11px] font-medium uppercase tracking-wider text-white">{subItem.title}</span>
+                <DropdownMenuItem
+                    key={subItem.title}
+                    asChild
+                    className="relative z-10 cursor-pointer rounded-none border-b border-admin-border/50 px-4 py-3 last:border-0 hover:bg-admin-bg-hover focus:bg-admin-bg-hover focus:text-admin-text"
+                >
+                    <Link
+                        href={subItem.href}
+                        className="flex items-center gap-3"
+                        onClick={(e) => handleItemClick(e, subItem)}
+                    >
+                        {subItem.icon ? (
+                            <subItem.icon className="size-4 text-admin-text" />
+                        ) : (
+                            <div className="size-4" />
+                        )}
+                        <span className="flex-1 text-[11px] font-medium tracking-wider text-admin-text uppercase">
+                            {subItem.title}
+                        </span>
                     </Link>
                 </DropdownMenuItem>
             );
@@ -70,11 +110,20 @@ export function NavMain({ items = [], forceIconMode = false }: { items: NavItem[
                         return (
                             <SidebarMenuItem key={item.title}>
                                 <SidebarMenuButton
+                                    className="hover:bg-admin-bg-hover"
                                     asChild
-                                    isActive={page.url.startsWith(resolveUrl(item.href))}
+                                    isActive={page.url.startsWith(
+                                        resolveUrl(item.href),
+                                    )}
                                     tooltip={{ children: item.title }}
                                 >
-                                    <Link href={item.href} prefetch>
+                                    <Link
+                                        href={item.href}
+                                        prefetch
+                                        onClick={(e) =>
+                                            handleItemClick(e, item)
+                                        }
+                                    >
                                         {item.icon && <item.icon />}
                                         <span>{item.title}</span>
                                     </Link>
@@ -88,7 +137,9 @@ export function NavMain({ items = [], forceIconMode = false }: { items: NavItem[
                             <SidebarMenuItem key={item.title}>
                                 <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
-                                        <SidebarMenuButton tooltip={{ children: item.title }}>
+                                        <SidebarMenuButton className="hover:bg-admin-bg-hover"
+                                            tooltip={{ children: item.title }}
+                                        >
                                             {item.icon && <item.icon />}
                                             <span>{item.title}</span>
                                         </SidebarMenuButton>
@@ -97,9 +148,9 @@ export function NavMain({ items = [], forceIconMode = false }: { items: NavItem[
                                         side="right"
                                         align="start"
                                         sideOffset={16}
-                                        className="min-w-56 border-none bg-[#1d1d1d] p-0 text-white shadow-lg overflow-visible z-[100]"
+                                        className="z-[100] min-w-56 overflow-visible border-none bg-admin-bg p-0 text-admin-text shadow-lg"
                                     >
-                                        <div className="absolute -left-1 top-4 size-3 rotate-45 bg-[#1d1d1d]" />
+                                        <div className="absolute top-4 -left-1 size-3 rotate-45 bg-admin-bg" />
                                         {renderDropdownItems(item.items)}
                                     </DropdownMenuContent>
                                 </DropdownMenu>
@@ -108,25 +159,47 @@ export function NavMain({ items = [], forceIconMode = false }: { items: NavItem[
                     }
 
                     return (
-                        <Collapsible key={item.title} asChild defaultOpen={item.isActive} className="group/collapsible">
+                        <Collapsible
+                            key={item.title}
+                            asChild
+                            defaultOpen={item.isActive}
+                            className="group/collapsible"
+                        >
                             <SidebarMenuItem>
                                 <CollapsibleTrigger asChild>
-                                    <SidebarMenuButton tooltip={{ children: item.title }}>
+                                    <SidebarMenuButton
+                                        tooltip={{ children: item.title }}
+                                    >
                                         {item.icon && <item.icon />}
                                         <span>{item.title}</span>
-                                        <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90 group-data-[collapsible=icon]:hidden" />
                                     </SidebarMenuButton>
                                 </CollapsibleTrigger>
                                 <CollapsibleContent>
                                     <SidebarMenuSub>
                                         {item.items?.map((subItem) => (
-                                            <SidebarMenuSubItem key={subItem.title}>
+                                            <SidebarMenuSubItem
+                                                key={subItem.title}
+                                            >
                                                 <SidebarMenuSubButton
                                                     asChild
-                                                    isActive={page.url.startsWith(resolveUrl(subItem.href))}
+                                                    isActive={page.url.startsWith(
+                                                        resolveUrl(
+                                                            subItem.href,
+                                                        ),
+                                                    )}
                                                 >
-                                                    <Link href={subItem.href}>
-                                                        <span>{subItem.title}</span>
+                                                    <Link
+                                                        href={subItem.href}
+                                                        onClick={(e) =>
+                                                            handleItemClick(
+                                                                e,
+                                                                subItem,
+                                                            )
+                                                        }
+                                                    >
+                                                        <span>
+                                                            {subItem.title}
+                                                        </span>
                                                     </Link>
                                                 </SidebarMenuSubButton>
                                             </SidebarMenuSubItem>

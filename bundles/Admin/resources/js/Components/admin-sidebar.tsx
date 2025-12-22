@@ -1,62 +1,60 @@
+import { logout } from '@/routes';
+import { dashboard } from '@/routes/admin';
+import { type NavItem } from '@/types';
 import { NavMain } from '@admin/Components/nav-main';
 import {
     Sidebar,
     SidebarContent,
     SidebarFooter,
-    SidebarHeader,
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@admin/Components/ui/sidebar';
-import { logout } from '@/routes';
-import { dashboard } from '@/routes/admin';
-import { edit } from '@/routes/profile';
-import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
 import {
-    Bell,
-    FileText,
-    LayoutGrid,
-    FileUp,
-    Image as ImageIcon,
-    Box,
-    SearchCode,
-    Clock,
-    Eye,
-    XSquare,
-    HelpCircle,
-    Info,
-    Book,
-    Redo,
-    Languages,
-    Trash2,
-    StickyNote,
-    ShieldCheck,
-    Mail,
-    Power,
-    Wrench,
-    ListTodo,
     BarChart3,
+    Bell,
+    Book,
+    Box,
+    ClipboardList,
+    Clock,
+    Database,
+    Eye,
+    FileJson,
+    FileText,
+    FileType,
+    FileUp,
+    GalleryHorizontal,
+    Globe,
+    HardDrive,
+    HelpCircle,
+    Image as ImageIcon,
+    ImagePlus,
+    Info,
+    Languages,
+    LayoutGrid,
     LineChart,
+    ListTodo,
+    LogOut,
+    Mail,
+    MessageSquareQuote,
+    Palette,
+    Power,
+    Redo,
+    Route,
+    Search,
+    SearchCode,
     Search as SearchIcon,
     Settings as SettingsIcon,
-    FileType,
-    ClipboardList,
-    Database,
-    Palette,
-    Globe,
-    Users,
-    ImagePlus,
-    FileJson,
-    Route,
-    HardDrive,
-    MessageSquareQuote,
+    ShieldCheck,
+    StickyNote,
     Tags,
-    GalleryHorizontal,
-    Search,
+    Trash2,
     TrendingUp,
     User,
-    LogOut,
+    Users,
+    Wrench,
+    XSquare,
 } from 'lucide-react';
 import PimlibreLogoIcon from './pimlibre-logo-icon';
 
@@ -75,11 +73,20 @@ const mainNavItems: NavItem[] = [
             { title: 'Open Document', href: '#', icon: FileUp },
             { title: 'Open Asset', href: '#', icon: ImageIcon },
             { title: 'Open Data Object', href: '#', icon: Box },
-            { title: 'Search & Replace Assignment', href: '#', icon: SearchCode },
+            {
+                title: 'Search & Replace Assignment',
+                href: '#',
+                icon: SearchCode,
+            },
             { title: 'Recent Opened Elements', href: '#', icon: Clock },
             { title: 'Seemode', href: '#', icon: Eye },
             { title: 'Close all tabs', href: '#', icon: XSquare },
-            { title: 'Help', href: '#', icon: HelpCircle, items: [{ title: 'Documentation', href: '#' }] },
+            {
+                title: 'Help',
+                href: '#',
+                icon: HelpCircle,
+                items: [{ title: 'Documentation', href: '#' }],
+            },
             { title: 'ABOUT PIMLIBRE PLATFORM ®', href: '#', icon: Info },
         ],
     },
@@ -126,7 +133,11 @@ const mainNavItems: NavItem[] = [
             { title: 'Data Objects', href: '#', icon: FileJson },
             { title: 'Static Routes', href: '#', icon: Route },
             { title: 'Cache', href: '#', icon: HardDrive },
-            { title: 'Admin Translations', href: '#', icon: MessageSquareQuote },
+            {
+                title: 'Admin Translations',
+                href: '#',
+                icon: MessageSquareQuote,
+            },
             { title: 'Tag Configuration', href: '#', icon: Tags },
             { title: 'Icon Library', href: '#', icon: GalleryHorizontal },
         ],
@@ -138,41 +149,59 @@ const mainNavItems: NavItem[] = [
     },
 ];
 
-export function AdminSidebar() {
+export function AdminSidebar({
+    onNavClick,
+    onCloseAllTabs,
+}: {
+    onNavClick: (title: string) => void;
+    onCloseAllTabs: () => void;
+}) {
     return (
         <Sidebar
             collapsible="none"
-            className="h-svh! overflow-hidden border-r-0"
+            className="h-svh! overflow-hidden border-r-0 bg-admin-sidebar-bg! text-admin-sidebar-foreground!"
             style={
                 {
                     '--sidebar-width': '70px',
-                    '--sidebar-background': '#1a1a1a',
-                    '--sidebar-foreground': '#ffffff',
                 } as React.CSSProperties
             }
         >
-            <SidebarContent className="py-2 [&_[data-sidebar=menu-button]]:mx-auto [&_[data-sidebar=menu-button]]:size-[50px]! [&_[data-sidebar=menu-button]_svg]:size-[30px]! [&_[data-sidebar=menu-button]_span]:hidden [&_[data-sidebar=menu-button]_svg]:shrink-0 [&_[data-sidebar=menu-button]_svg]:m-0 [&_[data-sidebar=menu-item]]:px-0 [&_[data-sidebar=menu-button]]:text-white! [&_[data-sidebar=menu-button][data-active=true]]:bg-white! [&_[data-sidebar=menu-button][data-active=true]]:text-black! [&_[data-sidebar=menu-button]]:rounded-md! overflow-visible">
-                <NavMain items={mainNavItems} forceIconMode />
+            <SidebarContent className="overflow-visible py-2 [&_[data-sidebar=menu-button]]:mx-auto [&_[data-sidebar=menu-button]]:size-[50px]! [&_[data-sidebar=menu-button]]:rounded-md! [&_[data-sidebar=menu-button]]:text-admin-sidebar-foreground! [&_[data-sidebar=menu-button]_span]:hidden [&_[data-sidebar=menu-button]_svg]:m-0 [&_[data-sidebar=menu-button]_svg]:size-[30px]! [&_[data-sidebar=menu-button]_svg]:shrink-0 [&_[data-sidebar=menu-item]]:px-0">
+                <NavMain
+                    items={mainNavItems}
+                    forceIconMode
+                    onNavClick={onNavClick}
+                    onCloseAllTabs={onCloseAllTabs}
+                />
             </SidebarContent>
 
-            <SidebarFooter className="pb-4 pt-0 px-0 [&_[data-sidebar=menu-button]]:mx-auto [&_[data-sidebar=menu-button]]:size-[50px]! [&_[data-sidebar=menu-button]_svg]:size-[30px]! [&_[data-sidebar=menu-button]_span]:hidden [&_[data-sidebar=menu-item]]:px-0 [&_[data-sidebar=menu-button]]:rounded-md!">
+            <SidebarFooter className="px-0 pt-0 pb-4 [&_[data-sidebar=menu-button]]:mx-auto [&_[data-sidebar=menu-button]]:size-[50px]! [&_[data-sidebar=menu-button]]:rounded-md! [&_[data-sidebar=menu-button]_span]:hidden [&_[data-sidebar=menu-button]_svg]:size-[30px]! [&_[data-sidebar=menu-item]]:px-0">
                 <SidebarMenu className="gap-1">
                     <SidebarMenuItem>
-                        <SidebarMenuButton tooltip="Notifications" className="bg-[#2d8a39]! hover:bg-[#3ca049]! text-white!">
+                        <SidebarMenuButton
+                            tooltip="Notifications"
+                            className="bg-green-600! text-white! hover:bg-green-500!"
+                        >
                             <Bell className="size-[35px]!" />
                             <span>Notifications</span>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
-                        <SidebarMenuButton tooltip="Profile" asChild className="bg-[#7b46d1]! hover:bg-[#8e5ae0]! text-white!">
-                            <Link href={edit()} prefetch>
-                                <User className="size-[35px]!" />
-                                <span>Profile</span>
-                            </Link>
+                        <SidebarMenuButton
+                            tooltip="Profile"
+                            className="bg-purple-600! text-white! hover:bg-purple-500!"
+                            onClick={() => onNavClick('Profile')}
+                        >
+                            <User className="size-[35px]!" />
+                            <span>Profile</span>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
-                        <SidebarMenuButton tooltip="Logout" asChild className="bg-[#7b46d1]! hover:bg-[#8e5ae0]! text-white!">
+                        <SidebarMenuButton
+                            tooltip="Logout"
+                            asChild
+                            className="bg-purple-600! text-white! hover:bg-purple-500!"
+                        >
                             <Link href={logout()} method="post" as="button">
                                 <LogOut className="size-[35px]!" />
                                 <span>Logout</span>
@@ -181,7 +210,7 @@ export function AdminSidebar() {
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                         <div className="flex items-center justify-center">
-                            <div className="flex aspect-square size-[50px] items-center justify-center rounded-md bg-[#7b46d1]">
+                            <div className="flex aspect-square size-[50px] items-center justify-center rounded-md bg-purple-600">
                                 <PimlibreLogoIcon className="size-[35px] fill-current text-white" />
                             </div>
                         </div>
