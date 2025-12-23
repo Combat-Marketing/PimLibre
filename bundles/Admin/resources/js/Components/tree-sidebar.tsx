@@ -345,17 +345,28 @@ function ContextMenuWrapper({ children }: { children: React.ReactElement<React.H
     );
 }
 
+import { useAdminStore, type TreeItem } from '../Stores/useAdminStore';
+
 interface TreeSidebarProps {
-    onItemClick: (item: TreeItem) => void;
+    onItemClick?: (item: TreeItem) => void;
 }
 
 export function TreeSidebar({ onItemClick }: TreeSidebarProps) {
+    const addTab = useAdminStore((state) => state.addTab);
     const [openSection, setOpenSection] = React.useState<string | null>(
         'Documents',
     );
 
     const handleOpenChange = (title: string) => (open: boolean) => {
         setOpenSection(open ? title : null);
+    };
+
+    const handleItemClick = (item: TreeItem) => {
+        if (onItemClick) {
+            onItemClick(item);
+        } else {
+            addTab(item);
+        }
     };
 
     return (
@@ -373,7 +384,7 @@ export function TreeSidebar({ onItemClick }: TreeSidebarProps) {
                     title="Documents"
                     icon={FileText}
                     data={documentData}
-                    onItemClick={onItemClick}
+                    onItemClick={handleItemClick}
                     isOpen={openSection === 'Documents'}
                     onOpenChange={handleOpenChange('Documents')}
                 />
@@ -381,7 +392,7 @@ export function TreeSidebar({ onItemClick }: TreeSidebarProps) {
                     title="Assets"
                     icon={ImageIcon}
                     data={assetData}
-                    onItemClick={onItemClick}
+                    onItemClick={handleItemClick}
                     isOpen={openSection === 'Assets'}
                     onOpenChange={handleOpenChange('Assets')}
                 />
@@ -389,7 +400,7 @@ export function TreeSidebar({ onItemClick }: TreeSidebarProps) {
                     title="Data Objects"
                     icon={Box}
                     data={objectData}
-                    onItemClick={onItemClick}
+                    onItemClick={handleItemClick}
                     isOpen={openSection === 'Data Objects'}
                     onOpenChange={handleOpenChange('Data Objects')}
                 />

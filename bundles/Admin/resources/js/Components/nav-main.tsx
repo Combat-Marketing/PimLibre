@@ -26,6 +26,8 @@ import {
 } from '@admin/Components/ui/sidebar';
 import { Link, usePage } from '@inertiajs/react';
 
+import { useAdminStore } from '../Stores/useAdminStore';
+
 export function NavMain({
     items = [],
     forceIconMode = false,
@@ -40,16 +42,25 @@ export function NavMain({
     const page = usePage();
     const { state } = useSidebar();
     const isIconMode = forceIconMode || state === 'collapsed';
+    const store = useAdminStore();
 
     const handleItemClick = (e: React.MouseEvent, item: NavItem) => {
         if (item.title === 'Close all tabs') {
             e.preventDefault();
-            onCloseAllTabs?.();
+            if (onCloseAllTabs) {
+                onCloseAllTabs();
+            } else {
+                store.closeAllTabs();
+            }
             return;
         }
-        if (onNavClick && item.title !== 'Search') {
+        if (item.title !== 'Search') {
             e.preventDefault();
-            onNavClick(item.title);
+            if (onNavClick) {
+                onNavClick(item.title);
+            } else {
+                store.addNavTab(item.title);
+            }
         }
     };
 
@@ -61,11 +72,11 @@ export function NavMain({
                         <DropdownMenuSubTrigger className="relative z-10 cursor-pointer rounded-none border-b border-admin-border/50 px-4 py-3 hover:bg-admin-bg-hover focus:bg-admin-bg-hover focus:text-admin-text data-[state=open]:bg-admin-bg-hover">
                             <div className="flex w-full items-center gap-3">
                                 {subItem.icon ? (
-                                    <subItem.icon className="size-4 text-admin-text" />
+                                    <subItem.icon className="size-4 text-admin-sidebar-item" />
                                 ) : (
                                     <div className="size-4" />
                                 )}
-                                <span className="flex-1 text-[11px] font-medium tracking-wider text-admin-text uppercase">
+                                <span className="flex-1 text-[11px] font-medium tracking-wider text-admin-sidebar-item uppercase">
                                     {subItem.title}
                                 </span>
                             </div>
@@ -89,11 +100,11 @@ export function NavMain({
                         onClick={(e) => handleItemClick(e, subItem)}
                     >
                         {subItem.icon ? (
-                            <subItem.icon className="size-4 text-admin-text" />
+                            <subItem.icon className="size-4 text-admin-sidebar-item" />
                         ) : (
                             <div className="size-4" />
                         )}
-                        <span className="flex-1 text-[11px] font-medium tracking-wider text-admin-text uppercase">
+                        <span className="flex-1 text-[11px] font-medium tracking-wider text-admin-sidebar-item uppercase">
                             {subItem.title}
                         </span>
                     </Link>
@@ -148,7 +159,7 @@ export function NavMain({
                                         side="right"
                                         align="start"
                                         sideOffset={16}
-                                        className="z-[100] min-w-56 overflow-visible border-none bg-admin-bg p-0 text-admin-text shadow-lg"
+                                        className="z-[100] min-w-56 overflow-visible border-none bg-admin-bg p-0 text-admin-sidebar-item shadow-lg"
                                     >
                                         <div className="absolute top-4 -left-1 size-3 rotate-45 bg-admin-bg" />
                                         {renderDropdownItems(item.items)}

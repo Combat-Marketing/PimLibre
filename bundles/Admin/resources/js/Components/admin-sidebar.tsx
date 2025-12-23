@@ -149,13 +149,33 @@ const mainNavItems: NavItem[] = [
     },
 ];
 
+import { useAdminStore } from '../Stores/useAdminStore';
+
 export function AdminSidebar({
     onNavClick,
     onCloseAllTabs,
 }: {
-    onNavClick: (title: string) => void;
-    onCloseAllTabs: () => void;
+    onNavClick?: (title: string) => void;
+    onCloseAllTabs?: () => void;
 }) {
+    const store = useAdminStore();
+
+    const handleNavClick = (title: string) => {
+        if (onNavClick) {
+            onNavClick(title);
+        } else {
+            store.addNavTab(title);
+        }
+    };
+
+    const handleCloseAllTabs = () => {
+        if (onCloseAllTabs) {
+            onCloseAllTabs();
+        } else {
+            store.closeAllTabs();
+        }
+    };
+
     return (
         <Sidebar
             collapsible="none"
@@ -170,8 +190,8 @@ export function AdminSidebar({
                 <NavMain
                     items={mainNavItems}
                     forceIconMode
-                    onNavClick={onNavClick}
-                    onCloseAllTabs={onCloseAllTabs}
+                    onNavClick={handleNavClick}
+                    onCloseAllTabs={handleCloseAllTabs}
                 />
             </SidebarContent>
 
@@ -190,7 +210,7 @@ export function AdminSidebar({
                         <SidebarMenuButton
                             tooltip="Profile"
                             className="bg-purple-600! text-white! hover:bg-purple-500!"
-                            onClick={() => onNavClick('Profile')}
+                            onClick={() => handleNavClick('Profile')}
                         >
                             <User className="size-[35px]!" />
                             <span>Profile</span>
