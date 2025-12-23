@@ -1,11 +1,11 @@
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
 import { send } from '@/routes/verification';
 import { type SharedData } from '@/types';
-import HeadingSmall from '@admin/Components/heading-small';
-import InputError from '@admin/Components/input-error';
-import { Button } from '@admin/Components/ui/button';
-import { Input } from '@admin/Components/ui/input';
-import { Label } from '@admin/Components/ui/label';
+import HeadingSmall from '@admin/Components/HeadingSmall';
+import InputError from '@admin/Components/InputError';
+import { Button } from '@admin/Components/ui/Button';
+import { Input } from '@admin/Components/ui/Input';
+import { Label } from '@admin/Components/ui/Label';
 import { Transition } from '@headlessui/react';
 import { Form, Link, usePage } from '@inertiajs/react';
 

@@ -1,40 +1,40 @@
-import { Breadcrumbs } from '@admin/Components/breadcrumbs';
-import { Icon } from '@admin/Components/icon';
-import { Avatar, AvatarFallback, AvatarImage } from '@admin/Components/ui/avatar';
-import { Button } from '@admin/Components/ui/button';
+import { Breadcrumbs } from '@admin/Components/Breadcrumbs';
+import { Icon } from '@admin/Components/Icon';
+import { Avatar, AvatarFallback, AvatarImage } from '@admin/Components/ui/Avatar';
+import { Button } from '@admin/Components/ui/Button';
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuTrigger,
-} from '@admin/Components/ui/dropdown-menu';
+} from '@admin/Components/ui/DropdownMenu';
 import {
     NavigationMenu,
     NavigationMenuItem,
     NavigationMenuList,
     navigationMenuTriggerStyle,
-} from '@admin/Components/ui/navigation-menu';
+} from '@admin/Components/ui/NavigationMenu';
 import {
     Sheet,
     SheetContent,
     SheetHeader,
     SheetTitle,
     SheetTrigger,
-} from '@admin/Components/ui/sheet';
+} from '@admin/Components/ui/Sheet';
 import {
     Tooltip,
     TooltipContent,
     TooltipProvider,
     TooltipTrigger,
-} from '@admin/Components/ui/tooltip';
-import { UserMenuContent } from '@admin/Components/user-menu-content';
+} from '@admin/Components/ui/Tooltip';
+import { UserMenuContent } from '@admin/Components/UserMenuContent';
 import { useInitials } from '@/hooks/use-initials';
 import { cn, isSameUrl, resolveUrl } from '@/lib/utils';
 import { dashboard } from '@/routes';
 import { type BreadcrumbItem, type NavItem, type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
 import { BookOpen, Folder, LayoutGrid, Menu, Search } from 'lucide-react';
-import AppLogo from './app-logo';
-import PimlibreLogoIcon from './pimlibre-logo-icon';
+import AppLogo from './AppLogo';
+import PimlibreLogoIcon from './PimLibreLogoIcon';
 
 const mainNavItems: NavItem[] = [
     {

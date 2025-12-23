@@ -1,4 +1,4 @@
-import PimlibreLogoIcon from './pimlibre-logo-icon';
+import PimlibreLogoIcon from './PimLibreLogoIcon';
 
 export default function AppLogo() {
     return (

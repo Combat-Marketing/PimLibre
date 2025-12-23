@@ -1,4 +1,4 @@
-import PimlibreLogoIcon from '../../../../bundles/Admin/resources/js/Components/pimlibre-logo-icon';
+import PimlibreLogoIcon from '../../../../bundles/Admin/resources/js/Components/PimLibreLogoIcon';
 import { home } from '@/routes';
 import { Link } from '@inertiajs/react';
 import { type PropsWithChildren } from 'react';

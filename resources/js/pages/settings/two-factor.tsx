@@ -1,8 +1,8 @@
-import HeadingSmall from '@admin/Components/heading-small';
-import TwoFactorRecoveryCodes from '@admin/Components/two-factor-recovery-codes';
-import TwoFactorSetupModal from '@admin/Components/two-factor-setup-modal';
-import { Badge } from '@admin/Components/ui/badge';
-import { Button } from '@admin/Components/ui/button';
+import HeadingSmall from '@admin/Components/HeadingSmall';
+import TwoFactorRecoveryCodes from '@admin/Components/TwoFactorRecoveryCodes';
+import TwoFactorSetupModal from '@admin/Components/TwoFactorSetupModal';
+import { Badge } from '@admin/Components/ui/Badge';
+import { Button } from '@admin/Components/ui/Button';
 import { useTwoFactorAuth } from '@/hooks/use-two-factor-auth';
 import AppLayout from '@/layouts/app-layout';
 import SettingsLayout from '@/layouts/settings/layout';

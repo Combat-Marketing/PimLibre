@@ -1,11 +1,11 @@
-import PimlibreLogoIcon from '../../../../bundles/Admin/resources/js/Components/pimlibre-logo-icon';
+import PimlibreLogoIcon from '../../../../bundles/Admin/resources/js/Components/PimLibreLogoIcon';
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from '@admin/Components/ui/card';
+} from '@admin/Components/ui/Card';
 import { home } from '@/routes';
 import { Link } from '@inertiajs/react';
 import { type PropsWithChildren } from 'react';

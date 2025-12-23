@@ -1,8 +1,9 @@
+import { useAdminStore, type TreeItem } from '../Stores/useAdminStore';
 import { cn } from '@/lib/utils';
 import {
     Collapsible,
     CollapsibleContent,
-} from '@admin/Components/ui/collapsible';
+} from '@admin/Components/ui/Collapsible';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -12,7 +13,7 @@ import {
     DropdownMenuSubContent,
     DropdownMenuSubTrigger,
     DropdownMenuTrigger,
-} from '@admin/Components/ui/dropdown-menu';
+} from '@admin/Components/ui/DropdownMenu';
 import {
     Sidebar,
     SidebarContent,
@@ -21,7 +22,7 @@ import {
     SidebarGroupLabel,
     SidebarMenu,
     SidebarMenuItem,
-} from '@admin/Components/ui/sidebar';
+} from '@admin/Components/ui/Sidebar';
 import {
     ArrowRight,
     Box,
@@ -33,13 +34,6 @@ import {
     Plus,
 } from 'lucide-react';
 import * as React from 'react';
-
-export interface TreeItem {
-    id: string;
-    title: string;
-    type: 'folder' | 'page' | 'snippet' | 'link' | 'email' | 'object' | 'asset';
-    children?: TreeItem[];
-}
 
 const documentData: TreeItem[] = [
     {
@@ -345,7 +339,6 @@ function ContextMenuWrapper({ children }: { children: React.ReactElement<React.H
     );
 }
 
-import { useAdminStore, type TreeItem } from '../Stores/useAdminStore';
 
 interface TreeSidebarProps {
     onItemClick?: (item: TreeItem) => void;

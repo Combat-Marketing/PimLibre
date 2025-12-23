@@ -4,12 +4,12 @@ import { type BreadcrumbItem, type SharedData } from '@/types';
 import { Transition } from '@headlessui/react';
 import { Form, Head, Link, usePage } from '@inertiajs/react';
 
-import DeleteUser from '@admin/Components/delete-user';
-import HeadingSmall from '@admin/Components/heading-small';
-import InputError from '@admin/Components/input-error';
-import { Button } from '@admin/Components/ui/button';
-import { Input } from '@admin/Components/ui/input';
-import { Label } from '@admin/Components/ui/label';
+import DeleteUser from '@admin/Components/DeleteUser';
+import HeadingSmall from '@admin/Components/HeadingSmall';
+import InputError from '@admin/Components/InputError';
+import { Button } from '@admin/Components/ui/Button';
+import { Input } from '@admin/Components/ui/Input';
+import { Label } from '@admin/Components/ui/Label';
 import AppLayout from '@/layouts/app-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 import { edit } from '@/routes/profile';

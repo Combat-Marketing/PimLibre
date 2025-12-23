@@ -5,23 +5,23 @@ import { PanelLeftIcon } from "lucide-react"
 
 import { useIsMobile } from "@/hooks/use-mobile"
 import { cn } from "@/lib/utils"
-import { Button } from "@admin/Components/ui/button"
-import { Input } from "@admin/Components/ui/input"
-import { Separator } from "@admin/Components/ui/separator"
+import { Button } from "@admin/Components/ui/Button"
+import { Input } from "@admin/Components/ui/Input"
+import { Separator } from "@admin/Components/ui/Separator"
 import {
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from "@admin/Components/ui/sheet"
-import { Skeleton } from "@admin/Components/ui/skeleton"
+} from "@admin/Components/ui/Sheet"
+import { Skeleton } from "@admin/Components/ui/Skeleton"
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@admin/Components/ui/tooltip"
+} from "@admin/Components/ui/Tooltip"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
@@ -161,7 +161,7 @@ function Sidebar({
 }: React.ComponentProps<"div"> & {
   side?: "left" | "right"
   variant?: "sidebar" | "floating" | "inset"
-  collapsible?: "offcanvas" | "icon" | "none"
+  collapsible?: "offcanvas" | "Icon" | "none"
   isAdmin?: boolean
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()

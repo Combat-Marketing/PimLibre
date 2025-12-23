@@ -1,11 +1,11 @@
-import { Icon } from '@admin/Components/icon';
+import { Icon } from '@admin/Components/Icon';
 import {
     SidebarGroup,
     SidebarGroupContent,
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-} from '@admin/Components/ui/sidebar';
+} from '@admin/Components/ui/Sidebar';
 import { resolveUrl } from '@/lib/utils';
 import { type NavItem } from '@/types';
 import { type ComponentPropsWithoutRef } from 'react';

@@ -4,7 +4,7 @@ import {
     Collapsible,
     CollapsibleContent,
     CollapsibleTrigger,
-} from '@admin/Components/ui/collapsible';
+} from '@admin/Components/ui/Collapsible';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -13,7 +13,7 @@ import {
     DropdownMenuSubContent,
     DropdownMenuSubTrigger,
     DropdownMenuTrigger,
-} from '@admin/Components/ui/dropdown-menu';
+} from '@admin/Components/ui/DropdownMenu';
 import {
     SidebarGroup,
     SidebarMenu,
@@ -23,7 +23,7 @@ import {
     SidebarMenuSubButton,
     SidebarMenuSubItem,
     useSidebar,
-} from '@admin/Components/ui/sidebar';
+} from '@admin/Components/ui/Sidebar';
 import { Link, usePage } from '@inertiajs/react';
 
 import { useAdminStore } from '../Stores/useAdminStore';
@@ -66,23 +66,28 @@ export function NavMain({
 
     const renderDropdownItems = (navItems: NavItem[]) => {
         return navItems.map((subItem) => {
-            if (subItem.items && subItem.items.length > 0) {
+            const hasSubItems = subItem.items && subItem.items.length > 0;
+            const content = (
+                <div className="flex w-full items-center gap-3">
+                    {subItem.icon ? (
+                        <subItem.icon className="size-4 text-admin-sidebar-item" />
+                    ) : (
+                        <div className="size-4" />
+                    )}
+                    <span className="flex-1 text-[11px] font-medium tracking-wider text-admin-sidebar-item uppercase">
+                        {subItem.title}
+                    </span>
+                </div>
+            );
+
+            if (hasSubItems) {
                 return (
                     <DropdownMenuSub key={subItem.title}>
                         <DropdownMenuSubTrigger className="relative z-10 cursor-pointer rounded-none border-b border-admin-border/50 px-4 py-3 hover:bg-admin-bg-hover focus:bg-admin-bg-hover focus:text-admin-text data-[state=open]:bg-admin-bg-hover">
-                            <div className="flex w-full items-center gap-3">
-                                {subItem.icon ? (
-                                    <subItem.icon className="size-4 text-admin-sidebar-item" />
-                                ) : (
-                                    <div className="size-4" />
-                                )}
-                                <span className="flex-1 text-[11px] font-medium tracking-wider text-admin-sidebar-item uppercase">
-                                    {subItem.title}
-                                </span>
-                            </div>
+                            {content}
                         </DropdownMenuSubTrigger>
                         <DropdownMenuSubContent className="z-[101] min-w-56 border-none bg-admin-bg p-0 text-admin-text shadow-lg">
-                            {renderDropdownItems(subItem.items)}
+                            {renderDropdownItems(subItem.items!)}
                         </DropdownMenuSubContent>
                     </DropdownMenuSub>
                 );
@@ -99,14 +104,7 @@ export function NavMain({
                         className="flex items-center gap-3"
                         onClick={(e) => handleItemClick(e, subItem)}
                     >
-                        {subItem.icon ? (
-                            <subItem.icon className="size-4 text-admin-sidebar-item" />
-                        ) : (
-                            <div className="size-4" />
-                        )}
-                        <span className="flex-1 text-[11px] font-medium tracking-wider text-admin-sidebar-item uppercase">
-                            {subItem.title}
-                        </span>
+                        {content}
                     </Link>
                 </DropdownMenuItem>
             );

@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@admin/Components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@admin/Components/ui/Avatar';
 import { useInitials } from '@/hooks/use-initials';
 import { type User } from '@/types';
 

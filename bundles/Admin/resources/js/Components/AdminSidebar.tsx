@@ -1,7 +1,7 @@
 import { logout } from '@/routes';
 import { dashboard } from '@/routes/admin';
 import { type NavItem } from '@/types';
-import { NavMain } from '@admin/Components/nav-main';
+import { NavMain } from '@admin/Components/NavMain';
 import {
     Sidebar,
     SidebarContent,
@@ -9,7 +9,7 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-} from '@admin/Components/ui/sidebar';
+} from '@admin/Components/ui/Sidebar';
 import { Link } from '@inertiajs/react';
 import {
     BarChart3,
@@ -56,7 +56,7 @@ import {
     Wrench,
     XSquare,
 } from 'lucide-react';
-import PimlibreLogoIcon from './pimlibre-logo-icon';
+import PimlibreLogoIcon from './PimLibreLogoIcon';
 
 const mainNavItems: NavItem[] = [
     {

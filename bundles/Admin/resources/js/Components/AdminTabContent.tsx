@@ -1,6 +1,6 @@
 import { Save } from 'lucide-react';
 import * as React from 'react';
-import { Button } from './ui/button';
+import { Button } from './ui/Button';
 
 interface AdminTabContentProps {
     title: string;

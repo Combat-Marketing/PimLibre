@@ -1,6 +1,6 @@
-import { NavFooter } from '@admin/Components/nav-footer';
-import { NavMain } from '@admin/Components/nav-main';
-import { NavUser } from '@admin/Components/nav-user';
+import { NavFooter } from '@admin/Components/NavFooter';
+import { NavMain } from '@admin/Components/NavMain';
+import { NavUser } from '@admin/Components/NavUser';
 import {
     Sidebar,
     SidebarContent,
@@ -9,12 +9,12 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-} from '@admin/Components/ui/sidebar';
+} from '@admin/Components/ui/Sidebar';
 import { dashboard } from '@/routes/admin';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
 import { BookOpen, Folder, LayoutGrid } from 'lucide-react';
-import AppLogo from './app-logo';
+import AppLogo from './AppLogo';
 
 const mainNavItems: NavItem[] = [
     {
@@ -39,7 +39,7 @@ const footerNavItems: NavItem[] = [
 
 export function AppSidebar() {
     return (
-        <Sidebar collapsible="icon" variant="inset">
+        <Sidebar collapsible="Icon" variant="inset">
             <SidebarHeader>
                 <SidebarMenu>
                     <SidebarMenuItem>

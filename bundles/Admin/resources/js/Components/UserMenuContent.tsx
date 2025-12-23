@@ -3,8 +3,8 @@ import {
     DropdownMenuItem,
     DropdownMenuLabel,
     DropdownMenuSeparator,
-} from '@admin/Components/ui/dropdown-menu';
-import { UserInfo } from '@admin/Components/user-info';
+} from '@admin/Components/ui/DropdownMenu';
+import { UserInfo } from '@admin/Components/UserInfo';
 import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
 import { logout } from '@/routes';
 import { edit } from '@/routes/profile';

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import * as React from 'react';
-import { FolderView } from '../Components/folder-view';
+import { FolderView } from '../Components/FolderView';
 
 export interface TreeItem {
     id: string;

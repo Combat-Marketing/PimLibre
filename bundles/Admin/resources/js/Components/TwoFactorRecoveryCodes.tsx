@@ -1,16 +1,16 @@
-import { Button } from '@admin/Components/ui/button';
+import { Button } from '@admin/Components/ui/Button';
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from '@admin/Components/ui/card';
+} from '@admin/Components/ui/Card';
 import { regenerateRecoveryCodes } from '@/routes/two-factor';
 import { Form } from '@inertiajs/react';
 import { Eye, EyeOff, LockKeyhole, RefreshCw } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import AlertError from './alert-error';
+import AlertError from './AlertError';
 
 interface TwoFactorRecoveryCodesProps {
     recoveryCodesList: string[];

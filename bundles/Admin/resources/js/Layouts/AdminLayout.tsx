@@ -1,15 +1,15 @@
 import { type BreadcrumbItem, type SharedData } from '@/types';
-import { AppContent } from '@admin/Components/app-content';
-import { AppShell } from '@admin/Components/app-shell';
+import { AppContent } from '@admin/Components/AppContent';
+import { AppShell } from '@admin/Components/AppShell';
 import { Head, usePage } from '@inertiajs/react';
 import { type PropsWithChildren } from 'react';
-import { AdminSidebar } from '../Components/admin-sidebar';
-import { AdminTabContent } from '../Components/admin-tab-content';
-import { AdminTabs } from '../Components/admin-tabs';
-import PimlibreLogoIcon from '../Components/pimlibre-logo-icon';
-import ProfileTab from '../Components/profile-tab';
+import { AdminSidebar } from '../Components/AdminSidebar';
+import { AdminTabContent } from '../Components/AdminTabContent';
+import { AdminTabs } from '../Components/AdminTabs';
+import PimlibreLogoIcon from '../Components/PimLibreLogoIcon';
+import ProfileTab from '../Components/ProfileTab';
 import { useAdminStore } from '../Stores/useAdminStore';
-import { TreeSidebar } from '../Components/tree-sidebar';
+import { TreeSidebar } from '../Components/TreeSidebar';
 
 interface PageProps extends SharedData {
     mustVerifyEmail?: boolean;

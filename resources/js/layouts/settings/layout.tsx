@@ -1,6 +1,6 @@
-import Heading from '@admin/Components/heading';
-import { Button } from '@admin/Components/ui/button';
-import { Separator } from '@admin/Components/ui/separator';
+import Heading from '@admin/Components/Heading';
+import { Button } from '@admin/Components/ui/Button';
+import { Separator } from '@admin/Components/ui/Separator';
 import { cn, isSameUrl, resolveUrl } from '@/lib/utils';
 import { edit as editAppearance } from '@/routes/appearance';
 import { edit } from '@/routes/profile';

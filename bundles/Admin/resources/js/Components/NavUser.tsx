@@ -2,15 +2,15 @@ import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuTrigger,
-} from '@admin/Components/ui/dropdown-menu';
+} from '@admin/Components/ui/DropdownMenu';
 import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
     useSidebar,
-} from '@admin/Components/ui/sidebar';
-import { UserInfo } from '@admin/Components/user-info';
-import { UserMenuContent } from '@admin/Components/user-menu-content';
+} from '@admin/Components/ui/Sidebar';
+import { UserInfo } from '@admin/Components/UserInfo';
+import { UserMenuContent } from '@admin/Components/UserMenuContent';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { type SharedData } from '@/types';
 import { usePage } from '@inertiajs/react';

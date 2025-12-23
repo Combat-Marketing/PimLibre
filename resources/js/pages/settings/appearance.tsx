@@ -1,7 +1,7 @@
 import { Head } from '@inertiajs/react';
 
-import AppearanceTabs from '@admin/Components/appearance-tabs';
-import HeadingSmall from '@admin/Components/heading-small';
+import AppearanceTabs from '@admin/Components/AppearanceTabs';
+import HeadingSmall from '@admin/Components/HeadingSmall';
 import { type BreadcrumbItem } from '@/types';
 
 import AppLayout from '@/layouts/app-layout';

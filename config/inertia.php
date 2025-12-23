@@ -37,11 +37,6 @@ return [
 
         'ensure_pages_exist' => true,
 
-        'page_paths' => [
-            resource_path('js/pages'),
-            base_path('bundles/Admin/resources/js/Pages'),
-        ],
-
         'page_extensions' => [
             'js',
             'jsx',
@@ -53,4 +48,8 @@ return [
 
     ],
 
+    'page_paths' => [
+        base_path('bundles/Admin/resources/js/Pages'),
+        resource_path('js/pages'),
+    ],
 ];

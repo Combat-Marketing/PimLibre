@@ -1,4 +1,4 @@
-import { PlaceholderPattern } from '@admin/Components/ui/placeholder-pattern';
+import { PlaceholderPattern } from '@admin/Components/ui/PlaceholderPattern';
 import AdminLayout from '../../Layouts/AdminLayout';
 
 const breadcrumbs = [

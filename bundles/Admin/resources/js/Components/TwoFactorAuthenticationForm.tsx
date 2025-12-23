@@ -1,10 +1,10 @@
 import { useTwoFactorAuth } from '@/hooks/use-two-factor-auth';
 import { disable, enable } from '@/routes/two-factor';
-import HeadingSmall from '@admin/Components/heading-small';
-import TwoFactorRecoveryCodes from '@admin/Components/two-factor-recovery-codes';
-import TwoFactorSetupModal from '@admin/Components/two-factor-setup-modal';
-import { Badge } from '@admin/Components/ui/badge';
-import { Button } from '@admin/Components/ui/button';
+import HeadingSmall from '@admin/Components/HeadingSmall';
+import TwoFactorRecoveryCodes from '@admin/Components/TwoFactorRecoveryCodes';
+import TwoFactorSetupModal from '@admin/Components/TwoFactorSetupModal';
+import { Badge } from '@admin/Components/ui/Badge';
+import { Button } from '@admin/Components/ui/Button';
 import { Form } from '@inertiajs/react';
 import { ShieldBan, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';

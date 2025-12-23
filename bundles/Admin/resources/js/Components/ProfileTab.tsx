@@ -1,7 +1,7 @@
-import DeleteUser from '@admin/Components/delete-user';
-import TwoFactorAuthenticationForm from '@admin/Components/two-factor-authentication-form';
-import UpdatePasswordForm from '@admin/Components/update-password-form';
-import UpdateProfileInformationForm from '@admin/Components/update-profile-information-form';
+import DeleteUser from '@admin/Components/DeleteUser';
+import TwoFactorAuthenticationForm from '@admin/Components/TwoFactorAuthenticationForm';
+import UpdatePasswordForm from '@admin/Components/UpdatePasswordForm';
+import UpdateProfileInformationForm from '@admin/Components/UpdateProfileInformationForm';
 
 export default function ProfileTab({
     mustVerifyEmail,

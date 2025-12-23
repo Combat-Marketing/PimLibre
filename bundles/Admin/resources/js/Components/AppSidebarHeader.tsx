@@ -1,5 +1,5 @@
-import { Breadcrumbs } from '@admin/Components/breadcrumbs';
-import { SidebarTrigger } from '@admin/Components/ui/sidebar';
+import { Breadcrumbs } from '@admin/Components/Breadcrumbs';
+import { SidebarTrigger } from '@admin/Components/ui/Sidebar';
 import { type BreadcrumbItem as BreadcrumbItemType } from '@/types';
 
 export function AppSidebarHeader({

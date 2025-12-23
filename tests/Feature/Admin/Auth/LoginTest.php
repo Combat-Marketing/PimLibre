@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 
 test('admin login page can be rendered', function () {
     $response = $this->get('/admin/login');
@@ -10,16 +9,12 @@ test('admin login page can be rendered', function () {
 });
 
 test('users can authenticate using the login screen', function () {
-    $user = User::factory()->create([
-        'password' => Hash::make('password'),
-    ]);
+    $user = User::factory()->withoutTwoFactor()->create();
 
-    $response = $this->post('/admin/login', [
+    $response = $this->post(route('login.store'), [
         'email' => $user->email,
         'password' => 'password',
     ]);
-
-    $response->dump();
 
     $this->assertAuthenticated();
     $response->assertRedirect('/admin');
@@ -28,7 +23,7 @@ test('users can authenticate using the login screen', function () {
 test('users can not authenticate with invalid password', function () {
     $user = User::factory()->create();
 
-    $this->post('/admin/login', [
+    $this->post(route('login.store'), [
         'email' => $user->email,
         'password' => 'wrong-password',
     ]);

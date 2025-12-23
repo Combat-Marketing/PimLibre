@@ -1,7 +1,7 @@
-import { AppContent } from '@admin/Components/app-content';
-import { AppShell } from '@admin/Components/app-shell';
-import { AppSidebar } from '@admin/Components/app-sidebar';
-import { AppSidebarHeader } from '@admin/Components/app-sidebar-header';
+import { AppContent } from '@admin/Components/AppContent';
+import { AppShell } from '@admin/Components/AppShell';
+import { AppSidebar } from '@admin/Components/AppSidebar';
+import { AppSidebarHeader } from '@admin/Components/AppSidebarHeader';
 import { type BreadcrumbItem } from '@/types';
 import { type PropsWithChildren } from 'react';
 

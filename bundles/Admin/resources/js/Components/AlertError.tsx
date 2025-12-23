@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle } from '@admin/Components/ui/alert';
+import { Alert, AlertDescription, AlertTitle } from '@admin/Components/ui/Alert';
 import { AlertCircleIcon } from 'lucide-react';
 
 export default function AlertError({

@@ -1,6 +1,6 @@
-import { AppContent } from '@admin/Components/app-content';
-import { AppHeader } from '@admin/Components/app-header';
-import { AppShell } from '@admin/Components/app-shell';
+import { AppContent } from '@admin/Components/AppContent';
+import { AppHeader } from '@admin/Components/AppHeader';
+import { AppShell } from '@admin/Components/AppShell';
 import { type BreadcrumbItem } from '@/types';
 import type { PropsWithChildren } from 'react';
 

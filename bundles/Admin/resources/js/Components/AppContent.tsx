@@ -1,4 +1,4 @@
-import { SidebarInset } from '@admin/Components/ui/sidebar';
+import { SidebarInset } from '@admin/Components/ui/Sidebar';
 import * as React from 'react';
 
 interface AppContentProps extends React.ComponentProps<'main'> {

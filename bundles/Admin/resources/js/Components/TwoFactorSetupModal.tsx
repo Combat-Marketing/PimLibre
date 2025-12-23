@@ -1,17 +1,17 @@
-import InputError from '@admin/Components/input-error';
-import { Button } from '@admin/Components/ui/button';
+import InputError from '@admin/Components/InputError';
+import { Button } from '@admin/Components/ui/Button';
 import {
     Dialog,
     DialogContent,
     DialogDescription,
     DialogHeader,
     DialogTitle,
-} from '@admin/Components/ui/dialog';
+} from '@admin/Components/ui/Dialog';
 import {
     InputOTP,
     InputOTPGroup,
     InputOTPSlot,
-} from '@admin/Components/ui/input-otp';
+} from '@admin/Components/ui/InputOtp';
 import { useClipboard } from '@/hooks/use-clipboard';
 import { OTP_MAX_LENGTH } from '@/hooks/use-two-factor-auth';
 import { confirm } from '@/routes/two-factor';
@@ -19,8 +19,8 @@ import { Form } from '@inertiajs/react';
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
 import { Check, Copy, ScanLine } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import AlertError from './alert-error';
-import { Spinner } from './ui/spinner';
+import AlertError from './AlertError';
+import { Spinner } from './ui/Spinner';
 
 function GridScanIcon() {
     return (
